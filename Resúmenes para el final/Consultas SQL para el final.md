@@ -1,3 +1,8 @@
+---
+tags:
+  - tp2
+---
+
 # Consultas SQL para el final
 
 ## Definir qué representa cada fila

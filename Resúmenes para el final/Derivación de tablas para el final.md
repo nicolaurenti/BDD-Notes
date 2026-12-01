@@ -1,3 +1,8 @@
+---
+tags:
+  - tp1
+---
+
 # Derivación de tablas para el final
 
 ## Del diagrama a las tablas

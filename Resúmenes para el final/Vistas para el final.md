@@ -1,3 +1,8 @@
+---
+tags:
+  - tp5
+---
+
 # Vistas para el final
 
 ## Diseñar la vista

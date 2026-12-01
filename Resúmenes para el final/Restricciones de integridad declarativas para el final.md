@@ -1,3 +1,8 @@
+---
+tags:
+  - tp3
+---
+
 # Restricciones de integridad declarativas para el final
 
 ## Elegir la restricción por su alcance

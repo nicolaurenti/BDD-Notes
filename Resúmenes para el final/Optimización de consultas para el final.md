@@ -1,3 +1,8 @@
+---
+tags:
+  - tp7
+---
+
 # Optimización de consultas para el final
 
 ## Elegir y justificar un índice

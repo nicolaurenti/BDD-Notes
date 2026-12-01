@@ -1,3 +1,8 @@
+---
+tags:
+  - tp4
+---
+
 # Acciones procedurales para el final
 
 ## Elegir trigger o procedimiento

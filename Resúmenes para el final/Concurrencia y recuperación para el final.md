@@ -1,3 +1,8 @@
+---
+tags:
+  - tp8
+---
+
 # Concurrencia y recuperación para el final
 
 ## Reconocer anomalías en una planificación

@@ -1,3 +1,8 @@
+---
+tags:
+  - tp6
+---
+
 # Seguridad para el final
 
 ## Leer un privilegio completo
