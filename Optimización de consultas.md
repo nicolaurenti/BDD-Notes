@@ -7,6 +7,12 @@ tags:
 
 Optimizar una consulta consiste en obtener el mismo resultado con menos trabajo. Una **reescritura SQL** puede reducir las filas o columnas que llegan a las operaciones más costosas. Un **índice** le da al optimizador otra forma de localizar filas. La elección final depende del costo estimado de leer páginas, hacer ensambles, agrupar y ordenar.
 
+## Conceptos importantes
+
+- [[B-Tree]] para igualdad, rangos y recorrido ordenado.
+- [[Hash]] para búsquedas por igualdad.
+- [[Índices bitmap]] para combinar filtros en cargas principalmente de lectura.
+
 ## Qué se pidió en finales
 
 | Final | Qué había que producir |
