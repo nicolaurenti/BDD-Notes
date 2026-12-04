@@ -17,7 +17,7 @@ La raíz y los nodos internos tienen **claves separadoras** que indican qué ram
 Hoja [10, 20, 30]   ↔   Hoja [40, 50, 60]
 ```
 
-Para buscar el **40**, se baja a la hoja de la derecha. Para el intervalo **[30, 50)**, se baja a la hoja que contiene el 30, se avanza a la siguiente y se corta al llegar al 50. El resultado es **30 y 40**. Esa misma propiedad permite que el índice entregue filas en un orden compatible con algunos `ORDER BY`.
+Para buscar el **40**, se baja a la hoja de la derecha. Para buscar las claves **desde 30 inclusive hasta antes de 50**, se baja a la hoja que contiene el 30, se avanza a la siguiente y se corta al llegar al 50. El resultado es **30 y 40**. Esa misma propiedad permite que el índice entregue filas en un orden compatible con algunos `ORDER BY`.
 
 ## Índices compuestos en el final
 
