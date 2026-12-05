@@ -7,6 +7,7 @@ Teoria:
 [[Concurrencia]]
 [[Recuperacion]]
 [[Seguridad y roles]]
+[[Sintaxis]]
 
 Finales Resueltos:
 
