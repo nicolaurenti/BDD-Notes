@@ -134,18 +134,9 @@ SET cant_espacios = (
 
 3. **Indique y justifique todos los eventos ante los que se debería/n activar el/los trigger/s requerido/s para mantener actualizado de manera automática cant_espacios e impleméntelos en forma completa y de modo eficiente en PostgreSQL .**
 
-Los triggers se declaran sobre `reserva_espacio`, que es donde cambia la pertenencia de un espacio a una reserva.
+En `reserva_espacio`, un `INSERT` agrega un espacio, un `DELETE` lo quita y un `UPDATE` de `nro_reserva` puede moverlo de una reserva a otra. Se usa **`AFTER ... FOR EACH ROW`** para contar después del cambio solo en las reservas indicadas por `OLD` y `NEW`.
 
-| Evento | Reserva que se recalcula | Justificación |
-| --- | --- | --- |
-| `INSERT` | `NEW.nro_reserva` | La reserva incorpora un espacio. |
-| `DELETE` | `OLD.nro_reserva` | La reserva pierde un espacio. Si era el último, el conteo devuelve 0. |
-| `UPDATE OF nro_reserva` | `OLD.nro_reserva` y `NEW.nro_reserva` | El detalle sale de una reserva y entra en otra. Si el número se mantiene, el contador ya está actualizado. |
-| `TRUNCATE` | Todas las reservas | Al vaciar la tabla de detalles, todas las cantidades pasan a 0. |
-
-Se usa **`AFTER ... FOR EACH ROW`** para contar con el cambio aplicado y poder identificar la reserva mediante `OLD` o `NEW`. Para `TRUNCATE`, un **`AFTER ... FOR EACH STATEMENT`** actualiza los contadores en una sola ejecución. Una reserva nueva arranca en 0 por el valor predeterminado. Cambiar únicamente `ocupado`, `id_esp` o `tipo_esp` mantiene la cantidad de detalles de la misma reserva.
-
-Si se renumera una reserva, `ON UPDATE CASCADE` cambia `nro_reserva` en sus detalles y activa el trigger de actualización. El recuento se guarda bajo el número nuevo. Si se elimina una reserva y sus detalles se borran en cascada, el `UPDATE` del contador ya no encuentra la fila eliminada.
+Para `TRUNCATE`, se usa **`AFTER ... FOR EACH STATEMENT`** porque todos los contadores pasan a cero en una sola operación.
 
 ```postgresql
 CREATE OR REPLACE FUNCTION fn_update_cant_espacios()
@@ -207,7 +198,3 @@ AFTER TRUNCATE ON reserva_espacio
 FOR EACH STATEMENT
 EXECUTE PROCEDURE fn_update_cant_espacios();
 ```
-
-La función vuelve a contar **solo las reservas afectadas**. El índice `reserva_espacio(nro_reserva)` propuesto en el ejercicio 1 puede acelerar ese conteo. El `PERFORM ... FOR NO KEY UPDATE` bloquea esas filas de `reserva` antes de contar. Con el aislamiento predeterminado de PostgreSQL, si dos transacciones modifican la misma reserva, la segunda espera y ejecuta el conteo después de que termine la primera.
-
-En la fecha indicada, ejecutá los puntos 1, 2 y 3 dentro de una misma transacción. Para evitar cambios en los detalles entre la actualización del punto 2 y la instalación de los triggers, ejecutá `BEGIN` y `LOCK TABLE reserva_espacio IN SHARE ROW EXCLUSIVE MODE` antes del punto 1, y `COMMIT` después del punto 3.
