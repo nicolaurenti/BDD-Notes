@@ -198,3 +198,59 @@ AFTER TRUNCATE ON reserva_espacio
 FOR EACH STATEMENT
 EXECUTE PROCEDURE fn_update_cant_espacios();
 ```
+
+
+
+## Ejercicio 4
+
+Suponga que tiene una tabla llamada **FECHA** que tiene una columna _**fecha**_ que es su clave primaria. Dicha tabla contiene todos los días de cada mes desde el 2010 al 2020. Ejemplo: 1/1/2010,  2/1/2010, ..... 1/2/2010, 2/2/2010..... 1/3/2010 .... hasta el 31/12/2020
+
+  
+
+Plantee, utilizando el mecanismo **declarativo** que considere más adecuado, aquello que devuelva un listado de **TODAS** las fechas existentes en la tabla **FECHA** (que sean primero de mes) junto con **TODOS** contactos de la tabla **CONTACTOS** indicando para cada tripla (fecha, tipo_doc, nro_doc)  la cantidad de reservas que esa persona tenga en ese mes (utilizando la fecha de inicio de cada reserva).
+
+```postgresql
+CREATE VIEW ej4_fechas AS
+SELECT f.fecha, 
+	   c.tipo_doc, 
+	   c.nro_doc, 
+	   EXTRACT(MONTH FROM f.fecha), 
+	   (SELECT count(*) 
+       FROM Reserva r 
+       WHERE EXTRACT (MONTH FROM r.fecha_desde) = EXTRACT(MONTH FROM f.fecha)
+       AND EXTRACT(YEAR FROM r.fecha_desde) = EXTRACT(YEAR FROM f.fecha) AND                   r.nro_doc = c.nro_doc AND r.tipo_doc = c.tipo_doc) AS "Cantidad"
+FROM Fecha f
+CROSS JOIN Contacto c
+WHERE EXTRACT(DAY FROM f.fecha) = 1
+```
+  
+
+Por ejemplo, una posible salida sería:
+
+  
+
+|   |   |   |   |   |   |
+|---|---|---|---|---|---|
+|Fecha|Tipo Doc|Nro Doc|Apellido|Nombre|Cantidad|
+|1/1/2010|dni|22.234.567|Perez|Juan|11|
+|1/1/2010|dni|25.111.222|Gomez|Ricardo|0|
+|...||||||
+|...||||||
+|1/12/2020|dni|22.234.567|Perez|Juan|0|
+|1/12/2020|dni|25.111.220|Gomez|Ricardo|2|
+
+## Ejercicio 5
+
+**Indique si las siguientes afirmaciones son correctas (o no) y justifique en base a un ejemplo (o contra-ejemplo):**
+
+**1. Si durante su ejecución una transacción que accede a la BD falla, deberá reiniciarse sin más acciones.**
+
+**Falso.** Por ejemplo, si una transacción debita $100 de una cuenta y falla antes de acreditarlos en la otra, hay que deshacer el débito con `ROLLBACK` para preservar la atomicidad. Después se puede reintentar si la causa lo permite.
+
+**2. Tiene sentido incluir  la cláusula match en cualquiera de sus variantes en la definición de las claves extranjeras asociadas a la derivación de relaciones N:N.**
+
+**Falso.** En la derivación habitual de una relación N:N, las claves foráneas forman parte de la clave primaria de la tabla intermedia, así que sus columnas son `NOT NULL`. Por ejemplo, en `reserva_espacio`, la FK `(id_esp, tipo_esp)` integra la PK. Una fila con `id_esp = 1` y `tipo_esp = NULL` se rechaza por la PK, tanto con `MATCH SIMPLE` como con `MATCH FULL`. La cláusula cambia el tratamiento de los nulos en una FK compuesta que los admite.
+
+**3. En una vista definida sin la cláusula ‘with check option’ los registros que se inserten sobre la misma permanecerán en la vista aunque no satisfagan la condición especificada.**
+
+**Falso.** Una vista simple y actualizable que muestra solo reservas confirmadas (`WHERE confirmada = TRUE`) permite insertar una reserva con `confirmada = FALSE` si la fila cumple las restricciones de la tabla base. La fila queda en `reserva`, pero el filtro la excluye al consultar la vista. Con `WITH CHECK OPTION`, ese `INSERT` sería rechazado.
