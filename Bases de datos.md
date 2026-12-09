@@ -1,3 +1,6 @@
+
+[[Dudas]]
+
 Teoria: 
 [[Consultas]]
 [[RIRs]]
@@ -11,4 +14,5 @@ Teoria:
 
 Finales Resueltos:
 
-[[Final 27.4.23]]
+1. [[Final 27.4.23]]
+2. [[Final 13.7.23]]
